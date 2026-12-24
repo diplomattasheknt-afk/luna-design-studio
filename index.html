@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luna Design Studio — Premium Digital Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF4A1C;
+  --orange-dark: #E03A10;
+  --dark: #0F0F0F;
+  --dark-2: #1A1A1A;
+  --light: #F8F6F4;
+  --muted: #A39E98;
+  --white: #FFFFFF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', system_ui, sans-serif;
+  background: var(--dark);
+  color: var(--light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1, h2, h3, .display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 1.2rem 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(15,15,15,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.logo-nav {
+  display: flex; align-items: center; gap: 0.75rem;
+  font-weight: 500; letter-spacing: 0.05em;
+}
+.logo-nav span { font-size: 0.85rem; opacity: 0.8; }
+nav ul { display: flex; gap: 2rem; list-style: none; font-size: 0.9rem; }
+nav ul a { opacity: 0.8; transition: opacity 0.3s; }
+nav ul a:hover { opacity: 1; color: var(--orange); }
+.btn {
+  background: var(--orange);
+  color: white;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 8rem 5% 4rem;
+  background: radial-gradient(circle at 70% 40%, rgba(255,74,28,0.15), transparent 50%),
+              var(--dark);
+  position: relative;
+}
+.hero-content { max-width: 700px; }
+.hero h1 {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  margin: 1rem 0 1.5rem;
+}
+.hero h1 span { color: var(--orange); }
+.hero p { font-size: 1.25rem; max-width: 520px; opacity: 0.85; margin-bottom: 2.5rem; }
+.hero-logo {
+  position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+  width: 280px; height: 280px;
+  background: var(--orange);
+  border-radius: 40% 60% 50% 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-logo img { width: 70%;  }
+@keyframes float {
+  0%, 100% { transform: translateY(-50%) rotate(0deg); }
+  50% { transform: translateY(-55%) rotate(3deg); }
+}
+
+/* Sections */
+section { padding: 6rem 5%; }
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); max-width: 500px; margin-bottom: 3.5rem; }
+
+/* Services */
+.services { background: var(--dark-2); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.4s;
+}
+.service-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-8px);
+  background: rgba(255,74,28,0.05);
+}
+.service-card h3 { font-size: 1.6rem; margin: 1rem 0 0.5rem; }
+.service-card p { color: var(--muted); font-size: 0.95rem; }
+.icon { font-size: 2rem; }
+
+/* Portfolio */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: #222;
+}
+.project-card .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 50%);
+  display: flex; align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0; transition: opacity 0.4s;
+}
+.project-card:hover .overlay { opacity: 1; }
+.project-card h3 { font-size: 1.4rem; }
+
+/* CTA */
+.cta {
+  text-align: center;
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  border-radius: 30px;
+  margin: 0 5% 6rem;
+  padding: 5rem 2rem;
+}
+.cta h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); color: white; margin-bottom: 1rem; }
+.cta p { color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem; }
+.cta .btn { background: white; color: var(--orange); }
+
+/* Footer */
+footer {
+  padding: 3rem 5%;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+  font-size: 0.9rem; color: var(--muted);
+}
+.socials a { margin-left: 1.5rem; color: var(--light); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .hero-logo { display: none; }
+  nav ul { display: none; }
+  .hero { padding-top: 7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-nav">
+    <strong>LD</strong>
+    <span>DESIGN STUDIO</span>
+  </div>
+  <ul>
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#portfolio">Ishlar</a></li>
+    <li><a href="#contact">Aloqa</a></li>
+  </ul>
+  <a href="https://t.me/lunadesignadmin" class="btn" target="_blank">Buyurtma berish</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p style="color: var(--orange); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem;">Luna Design Studio</p>
+    <h1>Biznesingizni<br><span>raqamli</span> rivojlantiramiz</h1>
+    <p>Premium web-saytlar, interaktiv menyular, Telegram botlar, branding va AI reklamalar. Sotuvchi va professional yechimlar.</p>
+    <a href="#services" class="btn">Xizmatlarni ko‘rish</a>
+  </div>
+  <div class="hero-logo">
+    <img src="logo.jpg" alt="Luna Design Studio Logo" style="width:70%; border-radius:20px;">
+  </div>
+</section>
+
+<section id="services" class="services">
+  <h2 class="section-title">Xizmatlarimiz</h2>
+  <p class="section-sub">Har bir loyiha original kontseptsiya bilan, tijoriy sifatda yaratiladi.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">🌐</div>
+      <h3>Sotuvchi Web-saytlar</h3>
+      <p>Premium, mobilga mos, tez yuklanadigan saytlar. Interaktiv menyular va onlayn bron tizimlari.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🤖</div>
+      <h3>Aqlii Telegram Botlar</h3>
+      <p>24/7 ishlaydigan botlar: buyurtma, bron, qo‘llab-quvvatlash va avtomatlashtirish.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🎨</div>
+      <h3>Branding & Dizayn</h3>
+      <p>Logo, brend identifikatsiyasi, UI/UX dizayn va to‘liq vizual tizim.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🎬</div>
+      <h3>Video & Reklama</h3>
+      <p>AI commercials, motion graphics va sotuvchi video kontent.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">⚙️</div>
+      <h3>Biznes avtomatlashtirish</h3>
+      <p>Jarayonlarni avtomatlashtirish, integratsiyalar va samaradorlikni oshirish.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📱</div>
+      <h3>Interaktiv Menyular</h3>
+      <p>Restoranlar uchun zamonaviy raqamli menyular — QR orqali, chiroyli va qulay.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2 class="section-title">Demo loyihalar</h2>
+  <p class="section-sub">Tez orada haqiqiy case study’lar qo‘shiladi. Hozircha kontseptsiyalar.</p>
+  <div class="portfolio-grid">
+    <div class="project-card">
+      <div class="overlay">
+        <div>
+          <h3>Premium Restoran Sayti</h3>
+          <p style="opacity:0.8;">Interaktiv menyu + bron</p>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="overlay">
+        <div>
+          <h3>AI Commercial</h3>
+          <p style="opacity:0.8;">Motion + cinematic</p>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="overlay">
+        <div>
+          <h3>Telegram Bot</h3>
+          <p style="opacity:0.8;">24/7 buyurtma tizimi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta">
+  <h2>Loyihangizni boshlaymizmi?</h2>
+  <p>Telegram orqali yozing — bepul konsultatsiya va demo taklif qilamiz.</p>
+  <a href="https://t.me/lunadesignadmin" class="btn" target="_blank">@lunadesignadmin</a>
+  <div style="margin-top:1.5rem; font-size:0.95rem;">
+    Kanal: <a href="https://t.me/lunadesignmedia" target="_blank" style="text-decoration:underline;">t.me/lunadesignmedia</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Luna Design Studio. Barcha huquqlar himoyalangan.</div>
+  <div class="socials">
+    <a href="https://t.me/lunadesignmedia" target="_blank">Telegram</a>
+    <a href="https://t.me/lunadesignadmin" target="_blank">Buyurtma</a>
+  </div>
+</footer>
+
+</body>
+</html>
